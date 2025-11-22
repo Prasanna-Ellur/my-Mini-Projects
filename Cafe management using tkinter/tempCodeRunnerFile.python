@@ -1,0 +1,97 @@
+from tkinter import *
+import tkinter.messagebox as tmsg
+from PIL import Image, ImageTk
+
+def show():
+    selected_items = []
+    for items, var in sel.items():
+        if var.get():
+            selected_items.append(f"Order: {items}")
+    selected_items.append(f"Drink Size: {size.get()}")
+    selected_items.append(f"Quantity: {quantity.get()}")
+    for items, var in soft.items():
+        if var.get():
+            selected_items.append(f"Soft Drink: {items}")
+
+    listbox.delete(0, END)
+    for item in reversed(selected_items):
+        listbox.insert(0, item)
+
+def new_file():
+    for var in sel.values():
+        var.set(0)
+    for var in soft.values():
+        var.set(0)
+    size.set("Small")
+    quantity.set(0)
+    listbox.delete(0, END)
+    tmsg.showinfo("Reset", "Selections have been cleared!")
+
+def exit_app():
+    root.destroy()
+    tmsg.showinfo("Exit", "You have exited the app")
+
+root = Tk()
+root.geometry("600x700")
+root.title("Cafe Management")
+
+# ====== TOP FRAME FOR IMAGE ======
+top_frame = Frame(root)
+top_frame.pack()
+
+image = Image.open("1.png")
+photo = ImageTk.PhotoImage(image)
+label = Label(top_frame, image=photo)
+label.pack()
+
+# ====== BOTTOM FRAME FOR CONTROLS ======
+bottom_frame = Frame(root)
+bottom_frame.pack()
+
+# Cafe Menu
+Label(bottom_frame, text="Enter the items").pack()
+cafe_menu = ["Espresso", "Americano", "Cappuccino"]
+sel = {}
+for item in cafe_menu:
+    var = IntVar()
+    Checkbutton(bottom_frame, text=item, variable=var).pack(anchor="w")
+    sel[item] = var
+
+# Drink Size
+Label(bottom_frame, text="Choose size of the drink").pack()
+size = StringVar()
+size.set("Small")
+for s in ["Small", "Medium", "Large"]:
+    Radiobutton(bottom_frame, text=s, variable=size, value=s).pack(anchor="w")
+
+# Quantity
+Label(bottom_frame, text="Select Quantity").pack()
+quantity = Scale(bottom_frame, from_=0, to=5, orient=HORIZONTAL)
+quantity.pack()
+
+# Soft Drinks
+Label(bottom_frame, text="Select Soft Drinks").pack()
+soft_drinks = ["Coca-Cola", "Pepsi", "Sprite", "Fanta"]
+soft = {}
+for drink in soft_drinks:
+    var = IntVar()
+    Checkbutton(bottom_frame, text=drink, variable=var).pack(anchor="w")
+    soft[drink] = var
+
+# Listbox to show output
+Label(bottom_frame, text="Your Order:").pack()
+listbox = Listbox(bottom_frame)
+listbox.pack()
+
+# Menu
+mainmenu = Menu(root)
+m1 = Menu(mainmenu, tearoff=0)
+m1.add_command(label="Reset", command=new_file)
+m1.add_command(label="Quit", command=exit_app)
+mainmenu.add_cascade(label="File", menu=m1)
+root.config(menu=mainmenu)
+
+# Submit Button
+Button(bottom_frame, text="Submit", command=show).pack()
+
+root.mainloop()

@@ -1,0 +1,10 @@
+import numpy as np
+marks=np.random.randint(0,101,size=(1000,5))
+q=marks.mean(axis=1)
+print(q)
+r=marks.max()
+print(r)
+s=marks.mean(axis=0)
+print(s)
+t=np.sum(marks[:,0]>90)
+print(t)

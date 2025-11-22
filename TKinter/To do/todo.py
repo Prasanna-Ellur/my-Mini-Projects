@@ -1,0 +1,40 @@
+from tkinter import *
+from tkinter.messagebox import showinfo
+def add():
+    p = e1.get()
+    lst.insert(END, p)
+    e1.delete(0, END)
+    showinfo("Added", f"Task '{p}' added successfully.")
+def mark():
+    pos = lst.curselection()[0]
+    text = lst.get(pos)
+    lst.delete(pos)
+    lst.insert(END, f"{text} \u2713")
+    showinfo("Marked", f"Task '{text}' marked as completed.")
+def remove():
+    pos = lst.curselection()[0]
+    lst.delete(pos)
+    showinfo("Removed", "Task removed successfully.")
+root = Tk()
+root.title("TO DO APP ")
+root.geometry("555x666")
+l2 = Label(root, text="WELCOME ")
+l2.place(x=220, y=10)
+evar = StringVar()
+e1 = Entry(root, textvariable=evar)
+e1.place(x=120, y=50, width=200)
+l1 = Label(root, text="Enter the text ")
+l1.place(x=10, y=50)
+scroll=Scrollbar(root)
+scroll.place(x=370, y=100, height=300)
+lst = Listbox(root)
+lst.place(x=170, y=100, width=200, height=300)
+lst.config(yscrollcommand=scroll.set)
+scroll.config(command=lst.yview)
+ad = Button(root, text="Add", command=add)
+ad.place(x=120, y=420, width=80)
+ma = Button(root, text="Mark", command=mark)
+ma.place(x=220, y=420, width=80)
+re = Button(root, text="remove", command=remove)
+re.place(x=320, y=420, width=80)
+root.mainloop()

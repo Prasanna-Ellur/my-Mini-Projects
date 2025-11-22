@@ -1,0 +1,2 @@
+def read():
+    word="learning"

@@ -1,0 +1,72 @@
+def main():
+    pbi = bank("Prasanna Bank of India", "Hospet")
+
+    while True:
+        print("\nWelcome to Prasanna Bank of India")
+        print("1. Create Account")
+        print("2. Deposit")
+        print("3. Withdraw")
+        print("4. Check Balance")
+        print("5. Calculate Interest (Savings Account)")
+        print("6. Exit")
+
+        choice = input("Enter choice: ")
+
+        if choice == '1':
+            try:
+                id = int(input("Enter Account ID (number): "))
+                name = input("Enter Account Holder Name: ")
+                acc_type = input("Enter Account Type (savings/current): ").lower()
+                pbi.create_account(id, name, acc_type)
+            except ValueError:
+                print("Invalid input for account ID. Must be a number.")
+
+        elif choice == '2':
+            try:
+                id = int(input("Enter Account ID: "))
+                account = pbi.get_account(id)
+                if account:
+                    amount = float(input("Enter amount to deposit: "))
+                    account.deposit(amount)
+            except ValueError:
+                print("Invalid input for amount or ID.")
+
+        elif choice == '3':
+            try:
+                id = int(input("Enter Account ID: "))
+                account = pbi.get_account(id)
+                if account:
+                    amount = float(input("Enter amount to withdraw: "))
+                    account.withdraw(amount)
+            except ValueError:
+                print("Invalid input for amount or ID.")
+
+        elif choice == '4':
+            try:
+                id = int(input("Enter Account ID: "))
+                account = pbi.get_account(id)
+                if account:
+                    account.check_balance()
+            except ValueError:
+                print("Invalid input for account ID.")
+
+        elif choice == '5':
+            try:
+                id = int(input("Enter Account ID: "))
+                account = pbi.get_account(id)
+                if isinstance(account, savingsaccount):
+                    account.calculate_interest()
+                else:
+                    print("Interest calculation only available for savings accounts.")
+            except ValueError:
+                print("Invalid input for account ID.")
+
+        elif choice == '6':
+            print("Thank you for banking with us. Goodbye!")
+            break
+
+        else:
+            print("Invalid choice. Please try again.")
+
+if __name__ == "__main__":
+    main()
